@@ -94,14 +94,10 @@ class _DataFile:
             if len(line) != cls.width:
                 cls._fail(path, line_number, "line must be exactly " + str(cls.width) + " characters")
             if cls._is_end(line):
-                if found_end:
-                    cls._fail(path, line_number, "duplicate END line")
                 if line_number != len(lines):
                     cls._fail(path, line_number, "END must be the last line")
                 found_end = True
                 continue
-            if found_end:
-                cls._fail(path, line_number, "record found after END")
             item = cls._parse(line, path, line_number)
             if cls.unique_field is not None:
                 unique_value = getattr(item, cls.unique_field)
