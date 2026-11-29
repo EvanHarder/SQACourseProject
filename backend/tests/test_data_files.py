@@ -1,5 +1,5 @@
-# Statement coverage for data_files.py. Test IDs (DF-01 to DF-32) match
-# backend/tests/data_files_test_cases.md.
+# Statement coverage for data_files.py. Test IDs (DF-01 to DF-34) match
+# the Phase 5 test report.
 
 import os
 
@@ -277,3 +277,16 @@ class TestCollectionFile:
         owned = OwnedGame("Portal 2", " alice")
         _expect_fatal(capsys, lambda: CollectionFile._format(owned, "collection.txt", 3),
                       "ERROR: collection.txt: line 3: bad owner field\n")
+
+
+class TestDataFileExtra:
+
+    # DF-33: write to a path that can't be opened is fatal
+    def test_write_cannot_open(self, tmp_path, capsys):
+        path = str(tmp_path)  # a folder, so it can't be opened as a file
+        _expect_fatal(capsys, lambda: AccountsFile.write(path, []), "ERROR: " + path + ": cannot write file\n")
+
+    # DF-34: _parse rejects a missing space between the user type and the credit
+    def test_parse_bad_separator(self, capsys):
+        line = "alice           FSX000000.00"
+        _expect_fatal(capsys, lambda: AccountsFile._parse(line, "accounts.txt", 2), "ERROR: accounts.txt: line 2: bad account separator\n")
