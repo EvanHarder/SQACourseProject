@@ -201,7 +201,7 @@ class AccountsFile(_DataFile):
     """Read and write user accounts in the 28-character account format."""
 
     width = ACCOUNT_WIDTH
-    #unique_field = "username"
+    unique_field = "username"  # Phase 5 fix (DF-07): repeated usernames are fatal
 
     # Returns True for "END" followed by a blank type and 000000.00 (or all blanks).
     @classmethod
