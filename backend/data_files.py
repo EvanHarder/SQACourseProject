@@ -73,6 +73,7 @@ class _DataFile:
     """
 
     width = 0  # line width, set by each subclass
+    unique_field = None
 
     # Reads every record in the file and returns them as a list.
     # Stops the Back End if the file is missing, a line is the wrong width or
@@ -87,6 +88,7 @@ class _DataFile:
             ErrorLog.fatal(path, "cannot open file")
 
         items = []
+        unique_values = set()
         found_end = False
         for line_number, line in enumerate(lines, start=1):
             if len(line) != cls.width:
@@ -100,7 +102,13 @@ class _DataFile:
                 continue
             if found_end:
                 cls._fail(path, line_number, "record found after END")
-            items.append(cls._parse(line, path, line_number))
+            item = cls._parse(line, path, line_number)
+            if cls.unique_field is not None:
+                unique_value = getattr(item, cls.unique_field)
+                if unique_value in unique_values:
+                    cls._fail(path, line_number, "duplicate username")
+                unique_values.add(unique_value)
+            items.append(item)
 
         if not found_end:
             cls._fail(path, len(lines) + 1, "missing END line")
@@ -193,6 +201,7 @@ class AccountsFile(_DataFile):
     """Read and write user accounts in the 28-character account format."""
 
     width = ACCOUNT_WIDTH
+    #unique_field = "username"
 
     # Returns True for "END" followed by a blank type and 000000.00 (or all blanks).
     @classmethod
