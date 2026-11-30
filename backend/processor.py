@@ -13,6 +13,7 @@ class TransactionProcessor:
         self.collection = collection
         self.error_log = error_log
 
+    # Reports a constraint error that names the transaction, e.g. "create newuser: username already exists."
     def _error(self, t, message):
         self.error_log.constraint(t.describe() + ": " + message)
 

@@ -42,7 +42,8 @@ class TestBackEnd:
     def test_run_sample_files(self, tmp_path, capsys):
         outputs = output_paths(tmp_path)
         BackEnd(SAMPLE_INPUTS + outputs).run()
-        assert capsys.readouterr().out == "ERROR: insufficient credit.\nERROR: username already exists.\n"
+        # Since the Phase 5 processor fix, each error names the transaction that failed
+        assert capsys.readouterr().out == "ERROR: refund from selluser to fulluser: insufficient credit.\nERROR: create newuser: username already exists.\n"
         for output, name in zip(outputs, OUTPUT_NAMES):
             # Compare line by line, so Windows (\r\n) and Linux (\n) line endings both pass
             assert read_lines(output) == read_lines(os.path.join(EXPECTED_DIR, name)), name + " does not match"

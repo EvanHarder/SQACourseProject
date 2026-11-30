@@ -85,8 +85,8 @@ python3 backend/main.py backend/sample/accounts.txt backend/sample/games.txt bac
 ```
 Expected output (two transactions in the sample break a rule on purpose):
 ```
-ERROR: insufficient credit.
-ERROR: username already exists.
+ERROR: refund from selluser to fulluser: insufficient credit.
+ERROR: create newuser: username already exists.
 ```
 Check the new files against the expected ones (no output means they match):
 ```
@@ -94,7 +94,7 @@ diff new_accounts.txt backend/sample/expected/new_accounts.txt
 diff new_games.txt backend/sample/expected/new_games.txt
 diff new_collection.txt backend/sample/expected/new_collection.txt
 ```
-A rule violation (such as a negative balance or a duplicate username) prints `ERROR: <message>`, skips that
+A rule violation (such as a negative balance or a duplicate username) prints `ERROR: <transaction>: <message>`, skips that
 transaction and continues. A missing or badly formatted input file prints `ERROR: <file>: line <n>: <problem>`
 and stops without writing any new files.
 
