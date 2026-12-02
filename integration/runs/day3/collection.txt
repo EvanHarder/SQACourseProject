@@ -1,0 +1,6 @@
+Hades                      buyuser        
+Portal 2                   fulluser       
+Stardew Valley             buyuser        
+Celeste                    fulluser       
+Hades                      bob            
+END                                       

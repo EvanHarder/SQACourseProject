@@ -1,0 +1,27 @@
+Enter command:
+Enter username:
+Login successful. Welcome manager (AM).
+Enter command:
+Enter username:
+Enter user type:
+Error: account managers cannot create admins.
+Enter command:
+Active accounts:
+admin - AA - 1000.00
+fulluser - FS - 500.00
+buyuser - BS - 500.00
+selluser - SS - 500.00
+pooruser - FS - 5.00
+richuser - FS - 999000.00
+abcdefghijklmno - FS - 100.00
+manager - AM - 500.00
+Enter command:
+Enter buyer username:
+Enter seller username:
+Enter amount:
+Refund of 5.00 from selluser to buyuser complete.
+Enter command:
+Error: permission denied.
+Enter command:
+Logout successful.
+Enter command:

@@ -1,0 +1,1 @@
+ERROR: addcredit richuser: credit would exceed the maximum.

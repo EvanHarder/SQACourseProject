@@ -1,0 +1,10 @@
+01 alice           FS 000000.00
+01 bob             BS 000000.00
+06 fulluser        FS 000200.00
+00                    000000.00
+03 Celeste                    selluser        020.00
+00                    000000.00
+04 Stardew Valley             selluser        buyuser         015.00
+00                    000000.00
+05 buyuser         selluser        000005.00
+00                    000000.00

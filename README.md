@@ -19,6 +19,7 @@ Front End is kept in `old_frontend/` (Git tag `phase3-final`).
 | `frontend/phase3/` | Front End A tests: `run_tests.sh`, `check_outputs.sh`, `tests/inputs`, `tests/expected`, `tests/data` |
 | `backend/` | Python Back End: `main.py`, `models.py`, `data_files.py`, `transaction_file.py`, `processor.py`, `error_log.py` |
 | `backend/sample/` | Sample input files for the Back End, with the expected new files in `backend/sample/expected/` |
+| `integration/` | Phase 6: `daily.sh`, `weekly.sh`, starting files (`start_data/`), each day's sessions (`sessions/day1` to `day5`) and the results of the last weekly run (`runs/`) |
 | `old_frontend/` | Our Phase 1 to 3 Front End and its 155 tests (see `old_frontend/` for its own instructions) |
 | `AI_Acknowledgement/` | AI prompt and response history for each phase |
 
@@ -98,25 +99,42 @@ A rule violation (such as a negative balance or a duplicate username) prints `ER
 transaction and continues. A missing or badly formatted input file prints `ERROR: <file>: line <n>: <problem>`
 and stops without writing any new files.
 
-## A full day: Front End sessions, then the Back End
-From the repository root, after building the Front End:
+## Daily and Weekly scripts (Phase 6)
+The scripts run the Front End and the Back End as two separate programs that only share text files.
+
+**Daily** (one day): runs the Front End once per session file, merges the session transaction files, then runs
+the Back End on the merged file.
 ```
-F=frontend/phase2
-mkdir -p day
-
-# Two Front End sessions, each writing its own daily transaction file
-printf "login\nadmin\ncreate\nnewuser\nFS\naddcredit\n50\nfulluser\nlogout\n" | $F/frontend $F/data/users.txt $F/data/games.txt $F/data/collection.txt day/session1.atf
-printf "login\nbuyuser\nbuy\nStardew Valley\nselluser\nlogout\n" | $F/frontend $F/data/users.txt $F/data/games.txt $F/data/collection.txt day/session2.atf
-
-# Merge the sessions and run the Back End
-cat day/session1.atf day/session2.atf > day/merged.atf
-python3 backend/main.py $F/data/users.txt $F/data/games.txt $F/data/collection.txt day/merged.atf day/users.txt day/games.txt day/collection.txt
-
-# The next day's Front End uses the Back End's new files: newuser can now log in
-printf "login\nnewuser\nlogout\n" | $F/frontend day/users.txt day/games.txt day/collection.txt day/session3.atf
+cd integration
+./daily.sh sessions/day1 start_data runs/day1
+./daily.sh -i sessions/day1 start_data runs/day1     # same, plus one session typed at the keyboard
 ```
-After the Back End runs, `day/users.txt` has newuser, fulluser has 50.00 more credit, Stardew Valley's price
-has moved from buyuser to selluser, and `day/collection.txt` shows buyuser owning Stardew Valley.
+Arguments: the day's session folder (`*.inp`, one file per session), the folder holding the current `users.txt`,
+`games.txt` and `collection.txt`, and the output folder. The output folder gets:
+
+| File | Contents |
+|---|---|
+| `sessions/<name>.atf` | daily transaction file written by that Front End session |
+| `sessions/<name>.out` | that session's terminal output |
+| `merged_daily_transactions.atf` | every session's transactions, in session order |
+| `backend_log.txt` | Back End errors (rule violations found across sessions) |
+| `users.txt`, `games.txt`, `collection.txt` | new files for the next day |
+
+**Weekly** (five days): runs the Daily script for days 1 to 5. Day 1 starts from `start_data/`, and each later day
+uses the files written by the previous day.
+```
+cd integration
+./weekly.sh             # all five days from the session files
+./weekly.sh -i 3        # same, with an extra interactive session on day 3
+```
+Expected Back End errors in the included week (each one is a rule that only shows up across sessions):
+```
+Day 2: ERROR: create carol: username already exists.
+Day 4: ERROR: refund from alice to buyuser: insufficient credit.
+Day 5: ERROR: addcredit richuser: credit would exceed the maximum.
+```
+The scripts build the Front End with `make` if it hasn't been built. Optional overrides: `FRONTEND=<path>` for the
+Front End program and `PYTHON=<command>` for Python.
 
 ## Windows notes
 - Use the MSYS2 UCRT64 terminal for `make` and the test scripts. Install the tools once with
@@ -126,3 +144,5 @@ has moved from buyuser to selluser, and `day/collection.txt` shows buyuser ownin
 - Windows programs write `\r\n` line endings, so the tests can report false failures. Strip them from a run and
   re-check it: `sed -i 's/\r$//' outputs/<run>/*.out outputs/<run>/*.atf` then `bash check_outputs.sh outputs/<run>`.
 - Run the Back End with `python` instead of `python3`.
+- For the Phase 6 scripts in MSYS2, point them at Windows Python if it isn't on the MSYS2 path, for example
+  `export PYTHON=/c/ProgramData/anaconda3/python.exe`, and set the `MAKEFLAGS` line above before the first run.

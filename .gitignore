@@ -22,6 +22,8 @@ __pycache__/
 
 # Front End A manual runs
 *.atf
+# ...except the Phase 6 integration runs, which are part of the submission
+!integration/runs/**/*.atf
 /day/
 /new_*.txt
 

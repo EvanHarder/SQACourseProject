@@ -1,0 +1,21 @@
+Enter command:
+Enter username:
+Login successful. Welcome fulluser (FS).
+Enter command:
+Enter game name:
+Enter seller username:
+Purchase successful. Celeste bought from selluser for 20.00.
+Enter command:
+Enter search query:
+Games matching "a":
+Stardew Valley - selluser - 15.00
+Hades - fulluser - 25.00
+Pricey Game - selluser - 999.99
+Rich Game - richuser - 600.00
+Users matching "a":
+abcdefghijklmno
+manager
+alice
+Enter command:
+Logout successful.
+Enter command:

@@ -1,0 +1,27 @@
+Enter command:
+Enter username:
+Login successful. Welcome admin (AA).
+Enter command:
+Active accounts:
+admin - AA - 1000.00
+fulluser - FS - 1005.00
+buyuser - BS - 490.00
+selluser - SS - 530.00
+pooruser - FS - 5.00
+richuser - FS - 999000.00
+manager - AM - 500.00
+alice - FS - 0.00
+bob - BS - 125.00
+carol - SS - 0.00
+Enter command:
+Games for sale:
+Stardew Valley - selluser - 15.00
+Hades - fulluser - 25.00
+Pricey Game - selluser - 999.99
+Rich Game - richuser - 600.00
+Celeste - selluser - 20.00
+Hollow Knight - alice - 15.00
+Terraria - carol - 10.00
+Enter command:
+Logout successful.
+Enter command:

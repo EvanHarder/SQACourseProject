@@ -1,0 +1,1 @@
+ERROR: create carol: username already exists.

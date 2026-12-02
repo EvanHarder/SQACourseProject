@@ -1,0 +1,20 @@
+Enter command:
+Enter username:
+Login successful. Welcome pooruser (FS).
+Enter command:
+Enter search query:
+Games matching "user":
+No games found.
+Users matching "user":
+fulluser
+buyuser
+selluser
+pooruser
+richuser
+Enter command:
+Enter game name:
+Enter seller username:
+Error: insufficient credit.
+Enter command:
+Logout successful.
+Enter command:
